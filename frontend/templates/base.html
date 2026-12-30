@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Smart Helmet Monitoring</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Smart Helmet<span>Monitoring System</span></div>
+    <nav>
+      <a href="/" {% if page == "dashboard" %}class="active" aria-current="page"{% endif %}>Dashboard</a>
+      <a href="/live" {% if page == "live" %}class="active" aria-current="page"{% endif %}>Live Monitoring</a>
+    </nav>
+    <div class="link-state" id="link-state" role="status">Menghubungkan</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <h1>{{ self.title() }}</h1>
+      <div class="actions">
+        <button class="btn btn-sm btn-outline-secondary" id="sound" aria-pressed="false">Suara mati</button>
+        <button class="btn btn-sm btn-outline-secondary" id="bell" aria-expanded="false" aria-controls="notices">
+          Notifikasi <span class="count" id="unread" hidden></span></button>
+      </div>
+    </header>
+    <div class="alert alert-danger" id="model-error" hidden></div>
+    <section class="panel notices" id="notices" hidden aria-label="Riwayat notifikasi">
+      <h2>Riwayat notifikasi</h2><ul class="violations" id="notice-list"></ul>
+    </section>
+    {% block content %}{% endblock %}
+  </main>
+  <div class="alarm" id="alarm" role="alert" hidden>
+    <img id="alarm-photo" alt="Foto bukti pelanggaran">
+    <div>
+      <strong>PELANGGARAN TERDETEKSI</strong>
+      <div id="alarm-code"></div>
+      <div class="muted" id="alarm-info"></div>
+    </div>
+    <button class="btn-close" id="alarm-close" aria-label="Tutup"></button>
+  </div>
+  <dialog id="photo"><img alt="Foto bukti pelanggaran"><p></p>
+    <form method="dialog"><button class="btn btn-sm btn-secondary">Tutup</button></form></dialog>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

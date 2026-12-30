@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Live Monitoring{% endblock %}
+{% block content %}
+<section class="panel controls">
+  <label for="confidence">Batas keyakinan deteksi <output id="confidence-value"></output></label>
+  <input type="range" class="form-range" id="confidence" min="10" max="95" step="5">
+  <button class="btn btn-sm btn-primary" id="add-toggle" aria-expanded="false" aria-controls="add">Tambah kamera</button>
+</section>
+<form class="panel add" id="add" hidden>
+  <label>Nama<input class="form-control form-control-sm" name="name" required maxlength="80" placeholder="Gerbang depan"></label>
+  <label>Jenis<select class="form-select form-select-sm" name="type">
+    <option value="usb">Webcam USB</option><option value="rtsp">RTSP</option><option value="ip">IP camera (HTTP)</option><option value="file">File video</option></select></label>
+  <label>Sumber<input class="form-control form-control-sm" name="source" required maxlength="500" value="0" autocomplete="off"></label>
+  <label>Lokasi<input class="form-control form-control-sm" name="location" maxlength="500"></label>
+  <button class="btn btn-sm btn-primary">Simpan dan nyalakan</button>
+  <p class="text-danger" id="add-error" role="alert"></p>
+</form>
+<div class="cameras" id="cameras"></div>
+<p class="empty" id="no-camera" hidden>Belum ada kamera. Tambahkan webcam dengan sumber 0, atau alamat RTSP kamera Anda.</p>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/live.js"></script>{% endblock %}

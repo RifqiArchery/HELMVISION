@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# data pribadi: rekaman pelanggaran, alamat dan password kamera
+/database/
+/storage/
+
+# besar, atau tidak boleh disebarkan ulang
+/datasets/*
+!/datasets/SOURCES.md
+/runs/
+/helm.pt
+/tests/media/videos/

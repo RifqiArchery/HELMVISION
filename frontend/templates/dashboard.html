@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="tiles" aria-label="Ringkasan">
+  <div class="tile"><span>Pelanggaran hari ini</span><b id="violations_today">–</b><small><i id="violations">–</i> sejak awal</small></div>
+  <div class="tile"><span>Motor terpantau</span><b id="motorcycles_today">–</b><small>hari ini, <i id="motorcycles">–</i> sejak awal</small></div>
+  <div class="tile"><span>Pakai helm</span><b id="helmet_today">–</b><small>hari ini, <i id="helmet">–</i> sejak awal</small></div>
+  <div class="tile"><span>Kamera aktif</span><b id="active-cameras">–</b><small id="camera-total">&nbsp;</small></div>
+  <div class="tile"><span>FPS deteksi</span><b id="fps">–</b><small>kamera yang ditampilkan</small></div>
+</section>
+<div class="split">
+  <section class="panel">
+    <div class="panel-head"><h2>Kamera langsung</h2>
+      <select class="form-select form-select-sm" id="camera" aria-label="Pilih kamera"></select></div>
+    <div id="live"></div>
+  </section>
+  <section class="panel">
+    <h2>Pelanggaran terbaru</h2>
+    <ul class="violations" id="recent"></ul>
+  </section>
+</div>
+<div class="filter btn-group btn-group-sm" role="group" aria-label="Rentang grafik" id="period">
+  <button class="btn btn-outline-secondary active" data-period="hour">Per jam</button>
+  <button class="btn btn-outline-secondary" data-period="day">Harian</button>
+  <button class="btn btn-outline-secondary" data-period="week">Mingguan</button>
+  <button class="btn btn-outline-secondary" data-period="month">Bulanan</button>
+</div>
+<div class="charts">
+  <section class="panel"><h2>Jumlah pelanggaran</h2><p class="muted range"></p>
+    <div class="plot"><canvas id="chart-violations" role="img" aria-label="Grafik jumlah pelanggaran"></canvas></div></section>
+  <section class="panel"><h2>Pakai helm dan pelanggaran</h2><p class="muted range"></p>
+    <div class="plot"><canvas id="chart-compare" role="img" aria-label="Grafik pengendara berhelm dan pelanggaran"></canvas></div></section>
+</div>
+<details class="panel"><summary>Lihat angka dalam tabel</summary>
+  <table class="table table-sm"><thead><tr><th>Waktu</th><th>Pakai helm</th><th>Pelanggaran</th></tr></thead><tbody id="chart-table"></tbody></table></details>
+{% endblock %}
+{% block scripts %}<script src="/static/js/vendor/chart.umd.min.js"></script><script type="module" src="/static/js/dashboard.js"></script>{% endblock %}
